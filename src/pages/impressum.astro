@@ -1,6 +1,7 @@
 ---
-import Layout from '@/layouts/Layout.astro';
-import Shell from '@/components/Shell.tsx';
+import V5 from '@/layouts/V5.astro';
+import ReadShell from '@/components/v5/ReadShell.astro';
+import '@/styles/v5/read.css';
 import { company, legalName } from '@/data/company';
 
 // Optional register lines — rendered only when filled in src/data/company.ts.
@@ -14,13 +15,13 @@ const registry = [
   ['Chamber', company.kammer],
 ].filter(([, v]) => v);
 ---
-<Layout
+<V5
   title="Imprint – Avocloud.net"
   description="Legal imprint of Avocloud.net and edugrade.at."
   canonical="https://avocloud.net/impressum/"
   schema={false}
 >
-  <Shell client:load>
+  <ReadShell current="Imprint">
     <section class="section" id="impressum">
       <div class="wrap">
         <div class="section-label">IMPRINT</div>
@@ -111,5 +112,5 @@ const registry = [
         </div>
       </div>
     </section>
-  </Shell>
-</Layout>
+  </ReadShell>
+</V5>

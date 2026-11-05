@@ -68,6 +68,8 @@ type Props = {
   links: ReactNode;
   /** `.stat` blocks. Omitted on pages without a number row. */
   stats?: ReactNode;
+  /** optional block between claim and stats (craftattack's launch timer) */
+  countdown?: ReactNode;
   /** optional visual above the kicker (fabi's portrait ring). */
   media?: ReactNode;
   /** optional chip row under the CTAs. */
@@ -83,7 +85,7 @@ type Props = {
 };
 
 export function HeroShell({
-  id, kicker, claim, links, stats, media, footnote, word, coralFrom, round, tone = '#7a4534', backdrop,
+  id, kicker, claim, links, stats, countdown, media, footnote, word, coralFrom, round, tone = '#7a4534', backdrop,
 }: Props) {
   const [hovered, setHovered] = useState(false);
   const ref = useRef<HTMLElement>(null);
@@ -228,6 +230,8 @@ export function HeroShell({
         />
 
         <Claim>{claim}</Claim>
+
+        {countdown}
 
         {stats && <div className="hero-stats">{stats}</div>}
 

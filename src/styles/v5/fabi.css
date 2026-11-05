@@ -1,0 +1,34 @@
+/* /fabi/ portfolio · the portrait is pixel material, the journey is a pinned chapter, skills are pixel meters. */
+.hero2 { position: relative; isolation: isolate; min-height: 100svh; display: flex; align-items: center; padding: clamp(5.5rem, 12vw, 8rem) 0 clamp(3rem, 8vw, 5rem); }
+.hero2 > .avo-px-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; image-rendering: pixelated; }
+.hgrid { display: grid; gap: 2.5rem; align-items: center; grid-template-columns: minmax(0, 1fr); } @media (min-width: 900px) { .hgrid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 3.5rem; } }
+.hero2 h1 { font: 800 clamp(2.8rem, 6.2vw, 5.6rem)/.94 var(--avo-font-brand); letter-spacing: -.025em; margin: 1.25rem 0 0.375rem; }
+.hero2 .lead { max-width: 46ch; }
+.portrait { position: relative; isolation: isolate; width: min(100%, 33.75rem); aspect-ratio: 1; justify-self: center; }
+.portrait .orb { position: absolute; inset: -16%; width: 132%; height: 132%; z-index: -1; opacity: .9; -webkit-mask-image: radial-gradient(circle, #000 42%, transparent 68%); mask-image: radial-gradient(circle, #000 42%, transparent 68%); }
+.pcard { position: absolute; inset: 0; border-radius: var(--avo-radius-xl); overflow: hidden; background: var(--avo-surface); border: 1px solid var(--avo-line-strong); }
+.pcard img, .pcard canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: auto; } .pcard canvas { image-rendering: pixelated; }
+.pcard::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(17,18,21,.35), transparent 40%); }
+#stmt .w { display: inline-block; margin-right: .22em; } #stmt .w:nth-child(n+4) { color: var(--avo-primary); }
+/* journey: small, quiet, one row per year */
+.jl { list-style: none; margin: 1.875rem 0 0; padding: 0; max-width: 53.75rem; }
+.jl li { position: relative; display: grid; grid-template-columns: 6rem 1.5rem 1fr; column-gap: 0.75rem; padding: 0 0 1.625rem; }
+.jl li::before { content: ""; position: absolute; left: 7.4375rem; top: 0.875rem; bottom: -4px; width: 2px; background: var(--avo-line-strong); } .jl li:last-child::before { display: none; }
+.jy { font: 700 1.05rem/1.6 var(--avo-font-mono, monospace); letter-spacing: -.01em; color: var(--avo-primary); }
+.jd { width: 0.75rem; height: 0.75rem; margin-top: 0.5625rem; justify-self: center; border-radius: 50%; border: 2px solid var(--avo-primary); background: var(--avo-canvas); position: relative; z-index: 1; }
+.jl h3 { margin: 0 0 0.25rem; font: 700 1.1rem/1.3 var(--avo-font-brand); display: block; } .jl p { margin: 0; color: var(--avo-text-muted); font-size: var(--avo-text-small); max-width: 62ch; }
+/* skills */
+.sk-card { gap: 1rem; } .sk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.sk-list li { display: grid; grid-template-columns: 1fr auto; gap: 2px 0.875rem; align-items: center; } .sk-n { font-weight: 500; } .sk-l { grid-column: 1; font-size: 0.75rem; color: var(--avo-text-muted); }
+.meter { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 0.25rem; } .meter i { width: 0.875rem; height: 0.875rem; border-radius: 0.25rem; background: var(--avo-surface-raised); border: 1px solid var(--avo-line); } .meter i.f { background: var(--avo-primary); border-color: var(--avo-primary); }
+/* projects: a pixel tile per card, awake on hover */
+.pj .pt { position: relative; height: 7rem; margin: -8px -8px 0.5rem; border-radius: 0.875rem; overflow: hidden; background: var(--avo-canvas); } .pj .pt canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.pj p { flex: 1; } .pj .btnrow, .dev .chips, .pj .chips { margin-top: 0.375rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; } .list { margin: 0.5rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; } .list li { display: flex; gap: 0.625rem; color: var(--avo-text-muted); font-size: var(--avo-text-small); } .list li::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; margin-top: 0.4375rem; border-radius: 50%; background: var(--avo-primary); }
+.grid { display: grid; gap: 0.75rem; } @media (min-width: 700px) { .g2 { grid-template-columns: repeat(2, 1fr); } } @media (min-width: 1000px) { .g3 { grid-template-columns: repeat(3, 1fr); } }
+
+@media (max-width: 640px) {
+  .jl li { grid-template-columns: 1.25rem 1fr; column-gap: .9rem; }
+  .jl li::before { left: .6rem; } .jl .jd { grid-column: 1; grid-row: 1 / span 2; margin-top: .3rem; }
+  .jl .jy { grid-column: 2; grid-row: 1; line-height: 1.3; } .jl li > div { grid-column: 2; grid-row: 2; }
+}

@@ -1,0 +1,190 @@
+---
+import { company, legalName } from '@/data/company';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  /** Skip the org/website/webpage/FAQ JSON-LD graph — only the homepage needs it. */
+  schema?: boolean;
+  /** Page-specific structured data (Article, BreadcrumbList, ...) for pages
+      that carry their own instead of the site-wide graph. */
+  jsonld?: unknown;
+  /** Social preview image (absolute URL). Defaults to the site logo; pages
+      with a real visual of their own should pass it, or every share of every
+      page looks identical in a timeline. */
+  ogImage?: string;
+  ogImageAlt?: string;
+  /** Document language. The site is English; /edugrade/ is written in German
+      for German-speaking teachers and has to say so, or a screen reader
+      pronounces the whole page with English phonetics. */
+  lang?: string;
+  /** Announce a German alternate. Only the homepage has one: its copy lives in
+      content.ts with both languages, every subpage is English-only markup.
+      Claiming hreflang on those pointed Google at a URL that serves the same
+      English text, which is worse than declaring nothing. */
+  i18n?: boolean;
+  noindex?: boolean;
+  /** Discord tints a link embed with theme-color, so a page with its own
+      accent passes it here. */
+  themeColor?: string;
+  /** Product-specific favicon set (svg, ico, apple-touch). */
+  icons?: { svg: string; ico: string; apple: string };
+}
+
+// Defaults reproduce the previous hardcoded homepage values exactly.
+const {
+  title = 'Avocloud.net | Software from Austria',
+  description = 'Avocloud.net develops software in Wels, Austria. Discord moderation (Baxi), event ticketing (Entree), grade management (EduGrade) and web development.',
+  canonical = 'https://avocloud.net/',
+  schema: includeSchema = true,
+  jsonld,
+  noindex = false,
+  i18n = false,
+  lang = 'en',
+  ogImage = 'https://avocloud.net/assets/images/logo.png',
+  ogImageAlt = 'Avocloud.net logo',
+  themeColor = '#111215',
+  icons = { svg: '/assets/images/favicon.svg', ico: '/favicon.ico', apple: '/assets/images/apple-touch-icon.png' },
+} = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://avocloud.net/#org',
+      name: 'Avocloud.net',
+      alternateName: 'Avocloud',
+      legalName,
+      url: 'https://avocloud.net/',
+      logo: 'https://avocloud.net/assets/images/logo.png',
+      image: 'https://avocloud.net/assets/images/logo.png',
+      foundingDate: String(company.founded),
+      description:
+        'Software developer from Wels, Austria. Develops and operates Discord moderation, event ticketing and grade management products, and builds websites and web applications.',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: company.street,
+        postalCode: company.postalCode,
+        addressLocality: company.city,
+        addressCountry: company.countryCode,
+      },
+      ...(company.uid ? { vatID: company.uid } : {}),
+      areaServed: ['AT', 'DE', 'Worldwide'],
+      knowsAbout: [
+        'Software development', 'Discord bot development', 'Event ticketing',
+        'Web development', 'Data protection',
+      ],
+      sameAs: ['https://avocloud.net/discord/', 'https://avolink.net/'],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: company.supportEmail,
+        url: 'https://avocloud.net/mail/',
+        availableLanguage: ['en', 'de'],
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://avocloud.net/#website',
+      url: 'https://avocloud.net/',
+      name: 'Avocloud.net',
+      publisher: { '@id': 'https://avocloud.net/#org' },
+      inLanguage: ['en', 'de'],
+    },
+    {
+      '@type': 'WebPage',
+      '@id': 'https://avocloud.net/#webpage',
+      url: 'https://avocloud.net/',
+      name: title,
+      isPartOf: { '@id': 'https://avocloud.net/#website' },
+      about: { '@id': 'https://avocloud.net/#org' },
+      inLanguage: 'en',
+      primaryImageOfPage: 'https://avocloud.net/assets/images/logo.png',
+    },
+    {
+      '@type': 'ItemList',
+      name: 'Avocloud.net products',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Baxi', url: 'https://avocloud.net/baxi/', description: 'Verified Discord moderation bot with intelligent chat filter and global spammer database.' },
+        { '@type': 'ListItem', position: 2, name: 'Entree', url: 'https://avocloud.net/entree/', description: 'Event ticketing with shop, Stripe, email delivery and QR check-in.' },
+        { '@type': 'ListItem', position: 3, name: 'EduGrade', url: 'https://avocloud.net/edugrade/', description: 'GDPR-compliant grade management for teachers with AES-256-GCM encryption.' },
+        { '@type': 'ListItem', position: 4, name: 'DiscordGate', url: 'https://modrinth.com/plugin/discordgate', description: 'Minecraft plugin that requires Discord account linking before players can join. Works with Baxi.' },
+        { '@type': 'ListItem', position: 5, name: 'AvoLink', url: 'https://avolink.net/', description: 'Link shortener and Linktree alternative.' },
+        { '@type': 'ListItem', position: 6, name: 'Craft Attack', url: 'https://avocloud.net/craftattack/', description: 'Free community Minecraft server: calm survival, Java and Bedrock.' },
+      ],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://avocloud.net/' }],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        { '@type': 'Question', name: 'What is Avocloud.net?', acceptedAnswer: { '@type': 'Answer', text: 'Avocloud.net develops and operates software from Wels, Austria: our own products (Baxi, Entree, EduGrade) and websites and web applications.' } },
+        { '@type': 'Question', name: 'How can I contact Avocloud.net?', acceptedAnswer: { '@type': 'Answer', text: 'Email support@avocloud.net, use the contact page at avocloud.net/mail, or join our Discord at avocloud.net/discord. Our imprint is at avocloud.net/impressum.' } },
+        { '@type': 'Question', name: 'What is the Baxi Discord bot?', acceptedAnswer: { '@type': 'Answer', text: 'Baxi is our verified Discord moderation bot with an intelligent chat filter, a global spammer database, account linking for Minecraft servers and a web dashboard.' } },
+        { '@type': 'Question', name: 'What is Entree?', acceptedAnswer: { '@type': 'Answer', text: 'Entree is our event ticketing system: an online shop, PDF tickets with QR codes by email, box office sales and QR check-in at the door. It runs the ticketing for Helenenbühne Sattledt.' } },
+      ],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={lang} class="avo-reset">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <link rel="icon" href={icons.svg} type="image/svg+xml" />
+    <link rel="icon" href={icons.ico} sizes="any" />
+    <link rel="apple-touch-icon" href={icons.apple} />
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="Avocloud, Avocloud.net, Softwareentwicklung Österreich, Software Wels, Discord bot, Baxi, Entree, EduGrade, DiscordGate, AvoLink, Ticketing, Eventticketing, Notenverwaltung, Webentwicklung, Hosting"
+    />
+    <meta name="author" content={legalName} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="googlebot" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <link rel="canonical" href={canonical} />
+    {i18n && (
+      <>
+        <link rel="alternate" hreflang="en" href={canonical} />
+        <link rel="alternate" hreflang="de" href={`${canonical}${canonical.includes('?') ? '&' : '?'}lang=de`} />
+        <link rel="alternate" hreflang="x-default" href={canonical} />
+      </>
+    )}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Avocloud.net" />
+    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
+    {i18n && <meta property="og:locale:alternate" content="de_DE" />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content={themeColor} />
+    <link rel="preconnect" href="https://cdn.avocloud.net" crossorigin />
+    {includeSchema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+    <link rel="stylesheet" href="https://cdn.avocloud.net/avocloud-ui@5.0.2/avocloud.css" />
+    <script is:inline>
+      // Pinned scenes and snap: always start at the top, never restore a stale scroll position.
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    </script>
+    <style is:global>
+      /* big screens: scale the whole interface with the viewport (1 rem = 16px up to 1600px wide, growing with the width but never faster than the height allows: 1080 px tall = 19px, 1440 px tall = 26px, so ultra-wide screens do not blow the UI up) */
+      @media (min-width: 1600px) { html { font-size: max(16px, min(calc(16px + (100vw - 1600px) * 0.0125), calc(100vh / 56.25))); } :root { --avo-ui-control-h: 2.75rem; --avo-ui-control-h-primary: 2.75rem; --avo-ui-control-h-compact: 2.25rem; } }
+          </style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

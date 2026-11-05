@@ -1,0 +1,29 @@
+---
+/* Shared frame of the v5 text pages: the floating pill on desktop, the tab bar on phones, a quiet footer.
+   The page content is the slot, styled by src/styles/v5/read.css. */
+interface Props { current?: string; wide?: boolean; bare?: boolean; links?: [string, string][]; cta?: [string, string] }
+const { current = '', wide = false, bare = false, links, cta = ['Contact', '/#contact'] } = Astro.props;
+const nav = links ?? [['About', '/#about'], ['Products', '/#projects'], ['Collaborations', '/#collab'], ['Support', '/#support']];
+const ico = (d: string) => `<svg viewBox="0 0 24 24">${d}</svg>`;
+---
+<header class="mtop"><a class="brand" href="/"><img src="/assets/images/avocloud-mark-dark.svg" alt="" width="22" height="22" />AVOCLOUD<i>.NET</i></a></header>
+<nav class="dnav" id="dnav" aria-label="Main">
+  <a class="brand" href="/"><img src="/assets/images/avocloud-mark-dark.svg" alt="" width="22" height="22" />AVOCLOUD<i>.NET</i></a>
+  {current && <><span class="sep"></span><span class="cur">{current}</span></>}
+  {nav.map((n) => <a class="l" href={n[1]}>{n[0]}</a>)}
+  <a class="avo-btn primary" href={cta[1]}>{cta[0]}</a>
+</nav>
+<main id="top" class={bare ? '' : `rd ${wide ? 'wide' : ''}`}><slot /></main>
+<footer class="wrap"><div class="foot"><span>© 2026 avocloud.net</span><nav><a href="/mail/">Contact</a><a href="/discord/">Discord</a><a href="/impressum/">Imprint</a><a href="/regulations/">Regulations</a></nav></div></footer>
+<nav class="avo-tabbar" aria-label="Main">
+  <a class="avo-tab" href="/"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></svg><span>Home</span></a>
+  <a class="avo-tab" href={nav[1][1]}><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2" /><rect x="14" y="3" width="7" height="5" rx="2" /><rect x="14" y="12" width="7" height="9" rx="2" /><rect x="3" y="16" width="7" height="5" rx="2" /></svg><span>{nav[1][0]}</span></a>
+  <a class="avo-fab" href={cta[1]} aria-label={cta[0]}><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg></a>
+  <a class="avo-tab" href={nav[2][1]}><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" /></svg><span>{nav[2][0]}</span></a>
+  <a class="avo-tab" href={nav[3][1]}><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg><span>{nav[3][0]}</span></a>
+</nav>
+<script>
+  import { navAway } from '@/scripts/v5/engine.js';
+  const nav = document.getElementById('dnav');
+  if (nav) navAway(nav);
+</script>

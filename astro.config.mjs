@@ -13,6 +13,8 @@ export default defineConfig({
   redirects: {
     '/qrgate': '/entree/',
     '/craftattack/aerlon': '/craftattack/#world',
+    '/craftattack/join': '/craftattack/#start',
+    '/craftattack/rules': '/craftattack/#rules',
     '/craftattack/features': '/craftattack/#features',
     '/craftattack/clans': '/craftattack/#features',
   },
@@ -24,8 +26,7 @@ export default defineConfig({
     react(),
     sitemap({
       // noindex pages have no business in a sitemap
-      // /craftattack/ is noindex until launch (facts.launched in data/community.ts)
-      filter: (page) => !page.includes('/mail/') && !page.includes('/404') && !page.includes('/craftattack/'),
+      filter: (page) => !page.includes('/mail/') && !page.includes('/404'),
     }),
   ],
   vite: { plugins: [tailwindcss()] },

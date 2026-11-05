@@ -1,14 +1,15 @@
 ---
-import Layout from '@/layouts/Layout.astro';
-import Shell from '@/components/Shell.tsx';
+import V5 from '@/layouts/V5.astro';
+import ReadShell from '@/components/v5/ReadShell.astro';
+import '@/styles/v5/read.css';
 ---
-<Layout
+<V5
   title="Legal Notices & Regulations – Avocloud.net"
   description="Legal notices and regulations for Avocloud.net services."
   canonical="https://avocloud.net/regulations/"
   schema={false}
 >
-  <Shell client:load>
+  <ReadShell current="Regulations">
     <section class="section" id="regulations">
       <div class="wrap">
         <div class="section-label">AVOCLOUD.NET</div>
@@ -376,25 +377,6 @@ import Shell from '@/components/Shell.tsx';
         </section>
       </div>
     </section>
-  </Shell>
-</Layout>
+  </ReadShell>
+</V5>
 
-<style>
-  .reg-h3 {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: var(--coral);
-    margin: 1.5rem 0 0.5rem;
-  }
-  .reg-list {
-    color: var(--muted);
-    font-size: 0.9rem;
-    padding-left: 1.25rem;
-    margin-bottom: 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-</style>

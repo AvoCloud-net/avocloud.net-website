@@ -1,0 +1,23 @@
+// @ts-nocheck
+/* v5 homepage renderer (build time, English). The body markup is the approved draft; the statement and the six product scenes
+   are generated from src/data/v5/home.ts so the copy lives in one place. */
+import body from './home.body.html?raw';
+import { HOME } from '@/data/v5/home';
+
+export function renderHome() {
+  const T = HOME.T.en, P = HOME.P;
+  const stmt = T.stmt.map((w, i) => `<span class="w${T['stmt.hl'].includes(i) ? ' hl' : ''}">${w}</span>`).join('');
+  const scenes = P.map((p, i) => `<article class="pscene" style="--i:${i};--len:${Math.max(...p.name.split(' ').map((w) => w.length))}">
+    <div class="pbg"><canvas data-px="${p.shape}" data-color="${p.color}" data-manual aria-hidden="true"></canvas></div>
+    <div class="top pl"><span class="num">${p.n} / 06</span>${p.live ? '<span class="pill-label live"><i></i><span data-i="live">' + T.live + '</span></span>' : ''}</div>
+    <div>
+      <h3 class="pl${p.logo ? ' plockup' : ''}">${p.logo ? `<img src="${p.logo}" alt="${p.name}" width="1017" height="184">` : p.name}</h3>
+      <p class="pl" data-d="${p.key}">${T[p.key]}</p>
+      <div class="chips pl">${p.chips.map((c) => `<span class="pill-label">${c}</span>`).join('')}</div>
+      <div class="btnrow pl">${p.links.map((l) => `<a class="avo-btn ${l[2] || ''}" href="${l[1]}">${l[0]}</a>`).join('')}</div>
+    </div>
+  </article>`).join('');
+  return body
+    .replace(/<p id="stmt"[^>]*><\/p>/, `<p id="stmt" aria-label="Software that just runs. Built and maintained in Austria.">${stmt}</p>`)
+    .replace('<div class="pview wrap" id="pview"></div>', `<div class="pview wrap" id="pview">${scenes}</div>`);
+}

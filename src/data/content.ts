@@ -44,10 +44,10 @@ export const messages: Record<Lang, Record<string, string>> = {
     'projects.facts': 'Facts',
     'baxi.desc': 'A verified Discord bot with an intelligent chat filter, a global spammer database, and a web dashboard.',
     'craftattack.desc':
-      'Our community Minecraft server. Calm vanilla survival with Java and Bedrock crossplay, voice chat and a live map. Free to join, no application form.',
+      'Our community Minecraft server. Calm survival with Java and Bedrock crossplay, voice chat and a live map. Free to join, no application form.',
     'discordgate.desc': 'A Minecraft plugin that requires Discord account linking before players can join. Works with Baxi, Bedrock and Velocity.',
     'entree.desc':
-      'Event ticketing with a built-in shop, PayPal payment, automatic email delivery and QR code check-in.',
+      'Event ticketing with a built-in shop, Stripe payment, automatic email delivery and QR code check-in.',
     'edugrade.desc':
       'A web app for teachers to manage classes, grades and attendance, with AES-256-GCM encryption and built-in analytics.',
     'helene.desc':
@@ -113,10 +113,10 @@ export const messages: Record<Lang, Record<string, string>> = {
     'projects.facts': 'Fakten',
     'baxi.desc': 'Ein verifizierter Discord-Bot mit intelligentem Chat-Filter, globaler Spammer-Datenbank und Web-Dashboard.',
     'craftattack.desc':
-      'Unser Community-Minecraft-Server. Entspanntes Vanilla-Survival mit Java und Bedrock Crossplay, Voice-Chat und Live-Karte. Kostenlos beitreten, kein Bewerbungsformular.',
+      'Unser Community-Minecraft-Server. Entspanntes Survival mit Java und Bedrock Crossplay, Voice-Chat und Live-Karte. Kostenlos beitreten, kein Bewerbungsformular.',
     'discordgate.desc': 'Ein Minecraft-Plugin, das vor dem Beitritt eine Verknüpfung mit Discord verlangt. Funktioniert mit Baxi, Bedrock und Velocity.',
     'entree.desc':
-      'Ticketing für Veranstaltungen mit integriertem Shop, PayPal-Zahlung, automatischem E-Mail-Versand und QR-Code-Check-in.',
+      'Ticketing für Veranstaltungen mit integriertem Shop, Stripe-Zahlung, automatischem E-Mail-Versand und QR-Code-Check-in.',
     'edugrade.desc':
       'Eine Web-App für Lehrkräfte zur Verwaltung von Klassen, Noten und Anwesenheit, AES-256-GCM-verschlüsselt und mit integrierter Analyse.',
     'helene.desc':
@@ -251,12 +251,12 @@ export const projectDetails: Record<Lang, Record<string, ProjectDetail>> = {
   en: {
     baxi: {
       features: [
-        'Three-layer chat filter: rules, AI classification, phishing links',
+        'Local chat filter: word lists, toxicity model, phishing links',
         'Network-wide trust scoring and a shared spammer database',
-        'Tickets, polls, giveaways, leveling and more',
+        'Cases & appeals, tickets, leveling, honeypot and more',
         'Everything configured in the web dashboard',
       ],
-      facts: [['Platform', 'Discord'], ['Setup', 'Web dashboard'], ['Modules', '27']],
+      facts: [['Platform', 'Discord'], ['Setup', 'Web dashboard'], ['Modules', '34']],
     },
     entree: {
       features: [
@@ -295,7 +295,7 @@ export const projectDetails: Record<Lang, Record<string, ProjectDetail>> = {
     },
     craftattack: {
       features: [
-        'Vanilla survival in a Terralith world',
+        'Items safe after death, revive, clans',
         'Java and Bedrock crossplay',
         'Voice chat and a live BlueMap',
         'Free to join, no application form',
@@ -306,12 +306,12 @@ export const projectDetails: Record<Lang, Record<string, ProjectDetail>> = {
   de: {
     baxi: {
       features: [
-        'Chat-Filter in drei Stufen: Regeln, KI-Klassifizierung, Phishing-Links',
+        'Lokaler Chat-Filter: Wortlisten, Toxizitätsmodell, Phishing-Links',
         'Netzwerkweites Trust-Scoring und gemeinsame Spammer-Datenbank',
-        'Tickets, Umfragen, Giveaways, Leveling und mehr',
+        'Cases & Einsprüche, Tickets, Leveling, Honeypot und mehr',
         'Alles im Web-Dashboard eingestellt',
       ],
-      facts: [['Plattform', 'Discord'], ['Setup', 'Web-Dashboard'], ['Module', '27']],
+      facts: [['Plattform', 'Discord'], ['Setup', 'Web-Dashboard'], ['Module', '34']],
     },
     entree: {
       features: [
@@ -350,7 +350,7 @@ export const projectDetails: Record<Lang, Record<string, ProjectDetail>> = {
     },
     craftattack: {
       features: [
-        'Vanilla-Survival in einer Terralith-Welt',
+        'Items bleiben nach dem Tod, Wiederbeleben, Clans',
         'Java und Bedrock Crossplay',
         'Voice-Chat und Live-BlueMap',
         'Kostenlos, kein Bewerbungsformular',

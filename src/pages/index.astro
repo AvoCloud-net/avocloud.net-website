@@ -1,8 +1,14 @@
 ---
-import Layout from '@/layouts/Layout.astro';
-import Site from '@/components/Site.tsx';
+import V5 from '@/layouts/V5.astro';
+import { renderHome } from '@/lib/v5/home';
+import { HOME } from '@/data/v5/home';
+import '@/styles/v5/home.css';
+
+const html = renderHome();
 ---
 
-<Layout i18n>
-  <Site client:load />
-</Layout>
+<V5 i18n>
+  <Fragment set:html={html} />
+  <script type="application/json" id="v5-home" set:html={JSON.stringify({ T: HOME.T })} />
+  <script>import '@/scripts/v5/home.js';</script>
+</V5>

@@ -1,0 +1,293 @@
+---
+/* EduGrade, rewritten for its audience: teachers (daily use) and schools
+   (decision makers: Schulleitung, IT, Datenschutz). The page answers the
+   questions those two groups actually ask, in that order: what does it save me,
+   how do students see their grades, who can read the data, how do we get it.
+
+   Every claim here comes from the product itself (the app screenshots,
+   edugrade.at and its docs). Nothing about pricing, hosting location or
+   compliance paperwork is stated beyond what was already on the old page. */
+import Layout from '@/layouts/Layout.astro';
+import EduGradeApp, { AppStoreBadge } from '@/components/EduGradeApp.tsx';
+import EduShowcase from '@/components/EduShowcase.tsx';
+import EduAudience from '@/components/EduAudience.tsx';
+import EduCalc from '@/components/EduCalc.tsx';
+import { SideDither } from '@/components/SideDither.tsx';
+
+const url = 'https://avocloud.net/edugrade/';
+const mail = 'mailto:support@avocloud.net?subject=EduGrade%20Schullizenz';
+const img = (n: string) => `/assets/images/edugrade/edugrade-${n}-dark.webp`;
+const ACCENT = '#7ed3a6';
+/* the page's one material: chalkboard green, a darker step of the accent so
+   the dither reads as texture and never as a colour field */
+const board = { shape: 'warp', color: '#2f6a50' } as const;
+const plate = { shape: 'sphere', color: '#2f6a50' } as const;
+
+const dayToDay = [
+  { title: 'Einmal einrichten', body: 'Account anlegen, Schultyp und Standardfächer wählen, Klasse und Schüler importieren. Beim ersten Login führt ein Tutorial durch die wichtigsten Schritte.' },
+  { title: 'Im Unterricht eintragen', body: 'Note oder Fehlzeit in wenigen Klicks erfassen, am Rechner oder am Tablet. Es gibt nichts zu installieren und nichts zu synchronisieren.' },
+  { title: 'Schüler einsehen lassen', body: 'Zugangslink, QR-Code und persönliche PINs erzeugen und verteilen. Schüler sehen ihre Noten selbst, ohne Rückfragen an Sie.' },
+  { title: 'Zum Elterngespräch und Zeugnis', body: 'PDF-Bericht pro Schüler oder für die ganze Klasse exportieren, oder direkt drucken.' },
+];
+
+const faq = [
+  {
+    q: 'Muss unsere Schule etwas installieren oder einrichten?',
+    a: 'Nein. EduGrade läuft im Browser, auf Schulrechnern ebenso wie auf privaten Geräten. Es gibt keine Installation, keinen Server an der Schule und keinen Wartungsaufwand für Ihre IT.',
+  },
+  {
+    q: 'Wer kann die Noten lesen?',
+    a: 'Nur die Lehrkraft, der die Daten gehören. Alle Daten sind mit AES-256-GCM verschlüsselt, nach dem Zero-Knowledge-Prinzip: Auch wir können sie nicht einsehen. Schüler sehen nur das, was Sie über Link und PIN freigeben.',
+  },
+  {
+    q: 'Was passiert, wenn ich mein Passwort vergesse?',
+    a: 'Bei der Registrierung erhalten Sie einen Recovery-Key. Er ist die einzige Möglichkeit, den Zugang wiederherzustellen. Das ist der Preis echter Verschlüsselung: Ohne Passwort und ohne Recovery-Key können auch wir die Daten nicht entschlüsseln. Bewahren Sie den Key deshalb sicher auf, zum Beispiel ausgedruckt im Schulsafe.',
+  },
+  {
+    q: 'Wie sehen Schüler ihre Noten?',
+    a: 'Sie erzeugen für die Klasse einen zeitbegrenzten Zugangslink samt QR-Code. Jeder Schüler meldet sich mit einem persönlichen, sechsstelligen PIN an. Die PINs werden nur einmal angezeigt, danach lassen sie sich nicht mehr einsehen. Der Zugang kann jederzeit neu erzeugt werden.',
+  },
+  {
+    q: 'Können wir unsere Daten mitnehmen?',
+    a: 'Ja. Sie können Ihre Daten als Backup-Datei (.edugrade) sichern und Berichte als PDF exportieren.',
+  },
+  {
+    q: 'Gibt es Accounts für die ganze Schule?',
+    a: 'Ja. Neben persönlichen Lehrer-Accounts gibt es Organisations-Accounts für Schulen und Bildungseinrichtungen. Wie das bei Ihnen aussehen kann, klären wir im Gespräch.',
+  },
+  {
+    q: 'Was kostet EduGrade?',
+    a: 'EduGrade wird als Lizenz an Schulen und Bildungseinrichtungen vergeben. Schreiben Sie uns für ein Angebot oder einen Testzugang.',
+  },
+  {
+    q: 'Wir haben Fragen zu Datenschutz und Auftragsverarbeitung.',
+    a: 'Schreiben Sie uns an <a href="mailto:support@avocloud.net">support@avocloud.net</a>. EduGrade wird von Avocloud.net in Österreich entwickelt und betrieben, und wir beantworten Fragen Ihrer Datenschutzbeauftragten direkt.',
+  },
+];
+
+const plain = (s: string) => s.replace(/<[^>]+>/g, '');
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      name: 'EduGrade',
+      url,
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Any (browser)',
+      inLanguage: ['de', 'en'],
+      audience: { '@type': 'EducationalAudience', educationalRole: 'teacher' },
+      description:
+        'Notenverwaltung für Lehrkräfte und Schulen. Klassen, Noten, Anwesenheit und PDF-Berichte im Browser, AES-256-GCM-verschlüsselt, mit sicherer Notenansicht für Schüler per PIN.',
+      author: { '@id': 'https://avocloud.net/#org' },
+      publisher: { '@id': 'https://avocloud.net/#org' },
+      image: 'https://avocloud.net/assets/images/edugrade/edugrade-dashboard-dark.webp',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: plain(f.a) },
+      })),
+    },
+  ],
+};
+---
+
+<Layout
+  title="EduGrade — Notenverwaltung für Lehrkräfte und Schulen | Avocloud.net"
+  description="EduGrade ist die Notenverwaltung für Lehrkräfte und Schulen: Klassen, Noten, Anwesenheit und PDF-Berichte im Browser. Schüler sehen ihre Noten per PIN, alle Daten sind AES-256-GCM-verschlüsselt."
+  canonical={url}
+  schema={false}
+  ogImage="https://avocloud.net/edugrade/edugrade-banner.png"
+  ogImageAlt="EduGrade — Notenverwaltung für Lehrkräfte und Schulen"
+  jsonld={jsonld}
+  lang="de"
+  themeColor={ACCENT}
+>
+  <EduGradeApp client:load>
+    <!-- Product reveal: the dashboard in its window, straight under the hero -->
+    <section class="section edu-reveal" id="preview">
+      <SideDither client:visible side="left" tone={plate} variant="orb" top={30} />
+      <div class="wrap">
+        <div class="edu-frame edu-frame-hero">
+          <div class="edu-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>edugrade.at</span></div>
+          <div class="edu-frame-view static">
+            {/* Not loading="lazy": these sit inside <main>, which
+                useSlotMotion keeps under a GSAP transform, and Chrome's
+                lazy-load distance check then never fires for them. */}
+            <img
+              src={img('dashboard')}
+              alt="EduGrade Dashboard: Klassenübersicht mit Durchschnitt, Schülerzahl und Notenanzahl"
+              width="2560"
+              height="1487"
+              fetchpriority="low"
+              decoding="async"
+            />
+          </div>
+        </div>
+        <p class="edu-caption">Das Dashboard: alle Klassen, Schülerzahlen und Durchschnitte auf einer Seite.</p>
+      </div>
+    </section>
+
+    <!-- Who is reading -->
+    <section class="section" id="warum">
+      <div class="wrap">
+        <div class="section-label">WARUM EDUGRADE</div>
+        <h2 class="headline">Weniger Verwaltung. Mehr Zeit für Unterricht.</h2>
+        <p class="edu-lede">
+          Notenlisten in Excel, Fehlzeiten im Kalender, Durchschnitte mit dem Taschenrechner.
+          EduGrade ersetzt das durch ein Werkzeug, das für den Schulalltag gebaut ist. Wer sind Sie?
+        </p>
+        <EduAudience client:visible />
+      </div>
+    </section>
+
+    <div class="mc-divider" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <!-- The product, one job per tab -->
+    <section class="section" id="funktionen">
+      <div class="wrap">
+        <div class="section-label">IM SCHULALLTAG</div>
+        <h2 class="headline">Klassen, Noten, Anwesenheit.</h2>
+        <p class="edu-lede">Vier Bereiche, die Sie jeden Tag brauchen. So sehen sie aus.</p>
+        <EduShowcase client:visible />
+      </div>
+    </section>
+
+    <!-- Try it -->
+    <section class="section" id="rechner">
+      <SideDither client:visible side="right" tone={board} variant="arc" top={55} />
+      <div class="wrap">
+        <div class="grid cols-2 edu-try">
+          <div>
+            <div class="section-label">AUSPROBIEREN</div>
+            <h2 class="headline">Der Durchschnitt rechnet sich selbst.</h2>
+            <p class="edu-lede">
+              Stellen Sie Noten und Gewichtungen ein und sehen Sie, wie sich Durchschnitt und
+              Endnote verändern. In EduGrade passiert das bei jeder Eintragung von allein.
+            </p>
+          </div>
+          <EduCalc client:visible />
+        </div>
+      </div>
+    </section>
+
+    <div class="mc-divider" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <!-- A school year in four steps -->
+    <section class="section" id="start">
+      <div class="wrap">
+        <div class="section-label">SO LÄUFT ES AB</div>
+        <h2 class="headline">Von der Einrichtung bis zum Zeugnis.</h2>
+        <p class="edu-lede">Keine Schulung nötig, keine IT beteiligt. Öffnen und loslegen.</p>
+        <ol class="edu-steps">
+          {dayToDay.map((s, i) => (
+            <li>
+              <span class="edu-step-n" aria-hidden="true">0{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Data protection: who sees what -->
+    <section class="section" id="datenschutz">
+      <div class="wrap">
+        <div class="section-label">DATENSCHUTZ UND SICHERHEIT</div>
+        <h2 class="headline">Noten sind sensible Daten. Wir behandeln sie so.</h2>
+        <p class="edu-lede">
+          Datenschutz ist bei EduGrade keine Zusatzfunktion, sondern die Grundlage: Was Sie
+          eintragen, können nur Sie lesen.
+        </p>
+
+        <ol class="edu-flow" aria-label="Wer sieht was">
+          <li>
+            <span class="edu-flow-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            </span>
+            <h3>Ihr Gerät</h3>
+            <p>Hier liegen Passwort und Recovery-Key. Ohne beide bleiben Ihre Noten unlesbar.</p>
+          </li>
+          <li class="edu-flow-link" aria-hidden="true"><span>AES-256-GCM</span></li>
+          <li>
+            <span class="edu-flow-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01"/></svg>
+            </span>
+            <h3>Unser Server</h3>
+            <p>Speichert nur Verschlüsseltes. Wir haben keinen Schlüssel und können nichts einsehen.</p>
+          </li>
+          <li class="edu-flow-link" aria-hidden="true"><span>Link + PIN</span></li>
+          <li>
+            <span class="edu-flow-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+            </span>
+            <h3>Schüler</h3>
+            <p>Sehen nur, was Sie freigeben, und nur mit ihrem persönlichen, zeitbegrenzten Zugang.</p>
+          </li>
+        </ol>
+
+        <div class="edu-keynote">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15 19 4M18 5l3 3M15 8l3 3"/></svg>
+          <p>
+            <strong>Der Recovery-Key ist die einzige Notlösung.</strong> Das ist die Kehrseite echter
+            Verschlüsselung, und wir sagen es von Anfang an: Wer Passwort und Key verliert, verliert
+            auch die Daten. Bewahren Sie den Key sicher auf, zum Beispiel ausgedruckt im Schulsafe.
+          </p>
+        </div>
+
+        <div class="chips mt">
+          <span class="chip">AES-256-GCM</span>
+          <span class="chip">Zero-Knowledge</span>
+          <span class="chip">DSGVO</span>
+          <span class="chip">Aus Österreich</span>
+          <span class="chip">Keine Werbung</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-label">HÄUFIGE FRAGEN</div>
+        <h2 class="headline">Fragen aus dem Lehrerzimmer und der Schulleitung.</h2>
+        <div class="ca-acc">
+          {faq.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p set:html={f.a}></p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Close -->
+    <section class="section edu-finale" id="kontakt">
+      <SideDither client:visible side="right" tone={plate} variant="plate" top={50} />
+      <div class="wrap">
+        <div class="section-label">LOSLEGEN</div>
+        <h2 class="headline">Bereit für weniger Papierkram?</h2>
+        <p class="edu-lede">
+          EduGrade wird als Lizenz an Schulen und Bildungseinrichtungen vergeben. Schreiben Sie uns
+          für ein Angebot oder einen Testzugang, wir antworten direkt.
+        </p>
+        <div class="ca-actions">
+          <a class="btn primary" href={mail}>Schullizenz anfragen</a>
+          <a class="btn" href="https://edugrade.at" target="_blank" rel="noopener">EduGrade öffnen ↗</a>
+          <a class="btn" href="https://edugrade.at/docs/" target="_blank" rel="noopener">Dokumentation ↗</a>
+          <AppStoreBadge />
+        </div>
+        <p class="edu-fine">
+          Fragen zu Datenschutz oder Ablauf: <a href="mailto:support@avocloud.net">support@avocloud.net</a>
+          · <a href="https://status.avocloud.net" target="_blank" rel="noopener">Status</a>
+          · © 2026 Avocloud.net
+        </p>
+      </div>
+    </section>
+  </EduGradeApp>
+</Layout>

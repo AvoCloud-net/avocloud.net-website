@@ -7,6 +7,7 @@ import { useSlotMotion } from './slot-motion';
 import { Btn } from './Btn';
 import { DiscordIcon } from './icons';
 import { HeroShell } from './HeroShell';
+import { Countdown } from './Countdown';
 import { copy, facts, todoText } from '@/data/community';
 
 const JoinIcon = () => (
@@ -47,6 +48,7 @@ export default function CommunityApp({ children, hero = true }: { children: Reac
           /* a fragment, not a string: HeroShell only runs the terminal-style
              scramble on plain strings, and this page talks to players */
           claim={<>{c.claim}</>}
+          countdown={<Countdown to={facts.startAt} copy={c.countdown} />}
           stats={
             <>
               {c.stats.map((s) => (
