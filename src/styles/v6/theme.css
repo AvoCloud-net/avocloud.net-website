@@ -172,3 +172,56 @@ body .foot { border-top-color: var(--v6-line); }
 body .pdots i.on { background: var(--v6-orange); box-shadow: 0 0 10px var(--v6-orange); }
 body .cmp th, body .cmp td { border-color: var(--v6-line); }
 body .avo-btn.primary { background: linear-gradient(135deg, #ff8c3a, #ff5a1f); color: #0a0604; border: 0; box-shadow: 0 0 32px rgba(255, 120, 40, .35); }
+
+/* =====================================================================================================
+   refinement pass: card sections in poster style (hairlines, big glow numerals, index labels)
+   ===================================================================================================== */
+main { counter-reset: v6sec; }
+body .sec-head::before { counter-increment: v6sec; content: "0" counter(v6sec) "  —"; font: 800 .75rem/1 var(--avo-font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--v6-orange); margin-bottom: .25rem; }
+body .section .sec-head, body .section.more .wrap > h2 { position: relative; }
+
+/* about facts: no boxes, just a rule, a label and a big numeral */
+body .facts { gap: clamp(1rem, 3vw, 2.5rem); margin-top: 3rem; }
+body .fact { background: none; border: 0; border-top: 1px solid rgba(255, 255, 255, .22); border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 1rem 0 0; position: relative; }
+body .fact::before { content: ""; position: absolute; top: -1px; left: 0; width: 2.5rem; height: 1px; background: var(--v6-orange); box-shadow: 0 0 12px var(--v6-orange); }
+body .fact small { font: 800 .75rem var(--avo-font-body); letter-spacing: .01em; text-transform: uppercase; color: var(--v6-dim); }
+body .fact b { font-size: clamp(2.2rem, 5.6vw, 4.2rem); letter-spacing: -.05em; margin-top: .75rem; color: #fff; text-shadow: 0 0 .35em rgba(120, 160, 255, .55), 0 .2em .4em rgba(255, 140, 58, .35); }
+
+/* collaborations: one glass slab with a violet trail, inner columns as hairline panels */
+body .band { background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)); border-radius: 1.75rem; }
+body .band::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0 0; height: 70%; pointer-events: none; opacity: .55; filter: blur(10px) saturate(1.3);
+  background: repeating-linear-gradient(90deg, transparent 0 1%, rgba(138, 61, 255, .8) 2% 3.2%, transparent 4.6% 5.6%, rgba(255, 140, 58, .6) 6.6% 7.4%, transparent 9% 10%);
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 85%); mask-image: linear-gradient(to top, #000, transparent 85%); }
+body .ccol { background: rgba(2, 3, 9, .55); border-color: rgba(255, 255, 255, .12); transition: border-color .3s, transform .3s; }
+body .ccol:hover { border-color: rgba(255, 140, 58, .5); transform: translateY(-3px); }
+body .ccol h3 { font-weight: 800; letter-spacing: -.04em; font-size: 1.9rem; text-shadow: 0 0 24px rgba(150, 190, 255, .35); }
+body .divider { font: 800 .75rem var(--avo-font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--v6-faint); }
+body .divider::before, body .divider::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .22), transparent); }
+
+/* support: slab with an ember glow rising from the bottom edge */
+body .support { position: relative; overflow: hidden; isolation: isolate; border-radius: 1.75rem; padding-bottom: clamp(2.5rem, 7vw, 4.5rem); }
+body .support::before { content: ""; position: absolute; z-index: -1; inset: auto 0 -12% 0; height: 75%; pointer-events: none;
+  background: radial-gradient(ellipse 55% 70% at 50% 100%, rgba(255, 120, 40, .85), rgba(200, 40, 20, .4) 50%, transparent 78%); filter: blur(14px); }
+body .support h2 { text-shadow: 0 0 .3em rgba(255, 255, 255, .3), 0 .12em .3em rgba(255, 120, 40, .45); }
+
+/* contact: three hairline rows with an arrow that lights up */
+body .contact { gap: 0; border-top: 1px solid rgba(255, 255, 255, .18); }
+@media (min-width: 900px) { body .contact { grid-template-columns: 1fr 1fr 1fr; } body .ccard + .ccard { border-left: 1px solid rgba(255, 255, 255, .12); } }
+body .ccard { background: none; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .12); border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 1.75rem 1.25rem 1.75rem 0; position: relative; gap: .6rem; transition: padding-left .3s var(--avo-ease-out), background .3s; }
+@media (min-width: 900px) { body .ccard { border-bottom: 0; padding: 2rem 1.5rem; } body .ccard:first-child { padding-left: 0; } }
+body .ccard small { font: 800 .75rem var(--avo-font-body); letter-spacing: .01em; text-transform: uppercase; color: var(--v6-dim); }
+body .ccard b { font-size: 1.15rem; color: #fff; }
+body .ccard::after { content: "↗"; position: absolute; right: 1.25rem; top: 1.75rem; color: var(--v6-faint); transition: color .3s, transform .3s; }
+body .ccard:hover { background: radial-gradient(ellipse 80% 120% at 50% 100%, rgba(255, 140, 58, .22), transparent 70%); border-color: rgba(255, 255, 255, .12); }
+body .ccard:hover::after { color: var(--v6-orange); transform: translate(3px, -3px); }
+
+/* product-page cards share the same hairline language */
+body .card { border-radius: 1.25rem; }
+body .card b { letter-spacing: -.04em; }
+body .tstep, body .tw { border-radius: 1.25rem; }
+body .fct { background: rgba(2, 3, 9, .5); }
+body .fct small { font-weight: 800; text-transform: uppercase; letter-spacing: .01em; font-size: .6875rem; }
+body .fct b { color: #fff; text-shadow: 0 0 18px rgba(255, 140, 58, .45); }
+
+/* footer: poster fine print */
+body .foot { font: 700 .75rem var(--avo-font-body); letter-spacing: .01em; text-transform: uppercase; color: var(--v6-faint); padding-top: 1.75rem; }
