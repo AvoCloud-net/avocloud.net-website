@@ -11,7 +11,7 @@ export function renderHome() {
     <div class="pbg"><canvas data-px="${p.shape}" data-color="${p.color}" data-manual aria-hidden="true"></canvas></div>
     <div class="top pl"><span class="num">${p.n} / 06</span>${p.live ? '<span class="pill-label live"><i></i><span data-i="live">' + T.live + '</span></span>' : ''}</div>
     <div>
-      <h3 class="pl${p.logo ? ' plockup' : ''}">${p.logo ? `<img src="${p.logo}" alt="${p.name}" width="1017" height="184">` : p.name}</h3>
+      <h3 class="pl${p.logo ? ' plockup' : ''}">${p.logo ? `<img src="${p.logo}" alt="${p.name}" width="756" height="172">` : p.name}</h3>
       <p class="pl" data-d="${p.key}">${T[p.key]}</p>
       <div class="chips pl">${p.chips.map((c) => `<span class="pill-label">${c}</span>`).join('')}</div>
       <div class="btnrow pl">${p.links.map((l) => `<a class="avo-btn ${l[2] || ''}" href="${l[1]}">${l[0]}</a>`).join('')}</div>

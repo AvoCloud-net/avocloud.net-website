@@ -112,4 +112,4 @@ html.pin { scroll-behavior: auto; }
 /* nav logo: a touch smaller, and clear of the first link */
 @media (min-width: 901px) { .dnav .brand { font-size: 1.05rem; margin-right: 1.25rem; } .dnav .brand img { width: 1.75rem; height: 1.75rem; margin-right: 0.625rem; } }
 
-.plockup img { display: block; width: min(100%, 46rem); height: auto; } .dnav .cur { flex: none; } .dnav .cur .plockup-sm { display: block; height: 1.1rem; width: auto; max-width: none; }
+.plockup img { display: block; width: min(100%, 40rem); height: auto; } .dnav .cur { flex: none; } .dnav .cur .plockup-sm { display: block; height: 1.2rem; width: auto; max-width: none; }

@@ -226,4 +226,4 @@ html.pin .pdots.on { opacity: 1; }
 
 /* nav logo: a touch smaller, and clear of the first link */
 @media (min-width: 901px) { .dnav .brand { font-size: 1.05rem; margin-right: 1.25rem; } .dnav .brand img { width: 1.75rem; height: 1.75rem; margin-right: 0.625rem; } }
-.pscene h3.plockup { margin-bottom: 1.125rem; } .pscene h3.plockup img { display: block; width: min(100%, 46rem); height: auto; }
+.pscene h3.plockup { margin-bottom: 1.125rem; } .pscene h3.plockup img { display: block; width: min(100%, 40rem); height: auto; }

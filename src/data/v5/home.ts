@@ -176,7 +176,7 @@ export const HOME: any = {
   {
    "n": "02",
    "name": "Entree",
-   "logo": "/assets/images/entree/entree-lockup-on-dark-transparent.svg",
+   "logo": "/assets/images/entree/entree-wordmark-on-dark-transparent.svg",
    "key": "entree.desc",
    "shape": "dots",
    "color": "#4aa3b8",

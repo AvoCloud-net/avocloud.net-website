@@ -909,7 +909,7 @@ export const PRODUCTS: Record<string, any> = {
  "entree": {
   "lang": "en",
   "name": "Entree",
-  "logo": "/assets/images/entree/entree-lockup-on-dark-transparent.svg",
+  "logo": "/assets/images/entree/entree-wordmark-on-dark-transparent.svg",
   "shape": "dots",
   "color": "#4aa3b8",
   "chips": [

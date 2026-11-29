@@ -14,3 +14,7 @@ ruvector.db
 
 # os
 .DS_Store
+
+# nomad
+public/nomad/config.php
+public/nomad/data/*.json
