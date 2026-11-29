@@ -28,7 +28,7 @@ export function renderProduct(K: string) {
   const main = P.links[0];
   const nav = P.nav as string[][];
   const hero = `<section class="phero"><div class="hcard" id="hcard" style="--c:${P.color};--len:${Math.max(...P.name.split(' ').map((w: string) => w.length))}">
-    <div class="hbg"><canvas id="hc" data-px="${P.shape}" data-color="${P.color}" aria-hidden="true"></canvas></div>
+    <div class="hbg look-${({ baxi: 'fan', entree: 'blob', edugrade: 'warm', craftattack: 'reeds' } as any)[K] || 'fan2'}"><canvas id="hc" data-px="${P.shape}" data-color="${P.color}" aria-hidden="true"></canvas></div>
     <div class="crumb"><a class="pill-label" href="/#projects">← <span>${U.back}</span></a></div>
     <div><h1${P.logo ? ' class="plockup"' : ''}>${P.logo ? `<img src="${P.logo}" alt="${P.name}" width="756" height="172">` : P.name}</h1></div>
     <div class="hrow"><div style="display:flex;flex-direction:column;gap:20px"><p class="d">${P.desc}</p><div class="chips">${P.chips.map((c: string) => `<span class="pill-label">${c}</span>`).join('')}</div><div class="btnrow">${P.links.map((l: string[], i: number) => `<a class="avo-btn ${i ? '' : 'primary'}" href="${l[1]}">${l[0]}</a>`).join('')}</div></div>

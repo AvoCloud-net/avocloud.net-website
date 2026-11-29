@@ -4,11 +4,13 @@
 import body from './home.body.html?raw';
 import { HOME } from '@/data/v5/home';
 
+const LOOKS = ['fan', 'reeds', 'warm', 'blob', 'flare', 'fan2'];
+const HUES = [0, 0, 0, 0, 0, 150];
 export function renderHome() {
   const T = HOME.T.en, P = HOME.P;
   const stmt = T.stmt.map((w, i) => `<span class="w${T['stmt.hl'].includes(i) ? ' hl' : ''}">${w}</span>`).join('');
   const scenes = P.map((p, i) => `<article class="pscene" style="--c:${p.color};--i:${i};--len:${Math.max(...p.name.split(' ').map((w) => w.length))}">
-    <div class="pbg"><canvas data-px="${p.shape}" data-color="${p.color}" data-manual aria-hidden="true"></canvas></div>
+    <div class="pbg look-${LOOKS[i % 6]}" style="--hue:${HUES[i % 6]}deg"><canvas data-px="${p.shape}" data-color="${p.color}" data-manual aria-hidden="true"></canvas></div>
     <div class="top pl"><span class="num">${p.n} / 06</span>${p.live ? '<span class="pill-label live"><i></i><span data-i="live">' + T.live + '</span></span>' : ''}</div>
     <div>
       <h3 class="pl${p.logo ? ' plockup' : ''}">${p.logo ? `<img src="${p.logo}" alt="${p.name}" width="756" height="172">` : p.name}</h3>
