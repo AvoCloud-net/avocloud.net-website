@@ -36,7 +36,7 @@ if (glOn) {
   $$('.pscene').forEach((sc, i) => {
     const bg = sc.querySelector('.pbg'); const key = (bg.className.match(/look-(\w+)/) || [])[1] || 'fan';
     const L = LOOK[key] || LOOK.fan;
-    sceneL[i] = mk(bg, 'gl-scene', { mode: L.mode, colors: L.colors, ax: narrow() ? .5 : (L.mode === 4 ? .44 : .68), top: .02, scale: L.mode === 1 || L.mode === 3 ? .7 : .5 });
+    sceneL[i] = mk(bg, 'gl-scene', { mode: L.mode, colors: L.colors, ax: narrow() ? .5 : (L.mode === 4 ? .44 : .68), top: .02, scale: L.mode === 3 ? .65 : .5 });
   });
   const sup = document.querySelector('.support'); if (sup) supL = mk(sup, 'gl-sup', { mode: 2, colors: ['#b3260a', '#ff6a1f', '#ffd08a'], ax: narrow() ? .7 : .8, scale: .45 });
   const fs = document.querySelector('.finale .fstage'); if (fs) finL = mk(fs, 'gl-fin', { mode: 1, colors: ['#0b3a9a', '#29d3e6', '#ff6b4a'], ax: .5, scale: .6 });
@@ -55,15 +55,15 @@ function splitWords(el) {
   const txt = el.textContent.trim(); if (el.dataset.split === txt) return;
   el.dataset.split = txt; el.setAttribute('aria-label', txt);
   el.innerHTML = txt.split(/\s+/).map(w => `<span class="wd" aria-hidden="true"><span class="wi">${w}</span></span>`).join(' ');
-  if (el.dataset.shown) gsap.set(el.querySelectorAll('.wi'), { yPercent: 0, opacity: 1 });
+  if (el.dataset.shown) gsap.set(el.querySelectorAll('.wi'), { y: 0, opacity: 1, filter: 'blur(0px)' });
 }
 const SPLIT = '.sec-head .display, .band h2, .support h2';
 function revealHeads() {
   $$(SPLIT).forEach(el => {
     splitWords(el); if (reduce || el.dataset.st) return; el.dataset.st = 1;
-    gsap.set(el.querySelectorAll('.wi'), { yPercent: 115, opacity: 0 });
+    gsap.set(el.querySelectorAll('.wi'), { y: '.32em', opacity: 0, filter: 'blur(18px)' });
     ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => { el.dataset.shown = 1;
-      gsap.to(el.querySelectorAll('.wi'), { yPercent: 0, opacity: 1, duration: 1.15, ease: 'expo.out', stagger: .07 }); } });
+      gsap.to(el.querySelectorAll('.wi'), { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.8, ease: 'power3.out', stagger: .1 }); } });
   });
 }
 
@@ -187,10 +187,16 @@ function facts() {
     ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => { const o = { v: from }; gsap.to(o, { v: end, duration: 1.6, ease: 'power3.out', onUpdate: () => el.textContent = Math.round(o.v) }); } });
   });
 }
+function film() {
+  const v = document.createElement('div'); v.className = 'vig'; v.setAttribute('aria-hidden', 'true'); document.body.append(v);
+  if (reduce) return;
+  /* a slow camera drift: section heads and slabs move a little slower than the page */
+  $$('.sec-head, .band, .support').forEach(h => gsap.fromTo(h, { y: 60 }, { y: -40, ease: 'none', scrollTrigger: { trigger: h, start: 'top bottom', end: 'bottom top', scrub: 1.2 } }));
+}
 function fades() {
   if (reduce) return;
   $$('.sec-head .lead, .band > p, .support p, .support .avo-btn, .divider, .ccol, .ccard').forEach(el => {
-    gsap.from(el, { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+    gsap.from(el, { y: 30, opacity: 0, filter: 'blur(10px)', duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
   });
   const beam = document.querySelector('.stmt');
   if (beam) gsap.fromTo(beam, { '--beam': 0 }, { '--beam': 1, ease: 'none', scrollTrigger: { trigger: beam, start: 'top 90%', end: 'bottom 30%', scrub: true } });
@@ -217,7 +223,7 @@ function setupPinned() {
   /* hero: content drifts up and blurs, the light opens further */
   gsap.to('.hero .wrap', { opacity: 0, y: -90, filter: 'blur(8px)', ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom 30%', scrub: true } });
   gsap.to('.metaTop', { opacity: 0, y: -30, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: '40% top', scrub: true } });
-  if (heroL) gsap.to('.gl-hero', { yPercent: 18, scale: 1.08, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+  if (heroL) gsap.to('.gl-hero', { scale: 1.12, opacity: .35, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   /* chapter: four statements, the light breathes between them */
   {
@@ -306,6 +312,6 @@ const navEl = $('dnav'); if (navEl) navAway(navEl);
 intro();
 if (!reduce) { ScrollTrigger.config({ ignoreMobileResize: true }); setupPinned(); } else setupFlow();
 applyLang();
-revealHeads(); facts(); fades(); marquee(); cursor(); magnets(); spotlights(); progressLine(); navMarker();
+revealHeads(); facts(); fades(); film(); marquee(); cursor(); magnets(); spotlights(); progressLine(); navMarker();
 if (!reduce) softScroll(() => ScrollTrigger.getAll());
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => location.reload());

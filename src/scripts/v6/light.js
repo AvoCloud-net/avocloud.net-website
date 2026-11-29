@@ -39,7 +39,7 @@ void main(){
     g+=.12*sin(q.x*5.-t*.4);
     vec3 c=mix(vec3(0.),uC1,smoothstep(.28,.44,g));
     c=mix(c,uC2,smoothstep(.44,.56,g));c=mix(c,vec3(1.,.97,.92),smoothstep(.56,.62,g));c=mix(c,uC3,smoothstep(.62,.74,g));
-    float shade=pow(sin(r*3.14159),.55);
+    float shade=.22+.78*pow(sin(r*3.14159),1.1);
     float spec=smoothstep(.07,0.,abs(r-.27))*.45*smoothstep(.3,.6,g);
     float env=smoothstep(uAx-.5,uAx-.12,uv.x)*smoothstep(uAx+.62,uAx+.22,uv.x)*smoothstep(0.,.3,uv.y)*smoothstep(1.,.7,uv.y);
     col=(c*shade+spec)*env*(.5+.6*uAmp)*1.25;
@@ -54,7 +54,7 @@ void main(){
     vec2 p=(uv-vec2(uAx+m.x*.03,.5+m.y*.03))*vec2(asp,1.)/(.40*(.92+.12*uAmp));
     p.y=abs(p.y);
     float d=seg(p,vec2(-.55,1.),vec2(.52,0.))-.27;
-    float bl=mix(.42,.006,smoothstep(-.7,.55,p.x));
+    float bl=mix(.46,.028,smoothstep(-.7,.55,p.x));
     float a=1.-smoothstep(-bl,bl,d);
     float fl=fbm(p*1.4+vec2(-t*.12,0.)+uSeed);
     vec3 c=mix(uC2,uC1,smoothstep(-.9,.15,p.x+(fl-.5)*.5));c=mix(c,uC3,smoothstep(.05,.75,p.x-p.y*.35));
@@ -70,8 +70,9 @@ void main(){
     vec3 c=mix(uC1,uC2,smoothstep(.0,.8,beam));c=mix(c,uC3,smoothstep(.6,1.3,beam*ray+core*.6));
     col=c*(beam*ray*1.2+core)*(.5+.6*uAmp)+uC3*streak*(.6+.4*uAmp);
   }
-  col+=(h(gl_FragCoord.xy+fract(t*7.)*91.)-.5)*.045;
   col=1.-exp(-col*1.3);
+  col+=(h(gl_FragCoord.xy+fract(t*7.)*91.)-.5)*.012;   /* dither only: the page grain lies over everything */
+  vec3 bg=vec3(.008,.012,.035);col=bg+max(col,0.)*(1.-bg); /* black = the page black, so no light ever shows a box */
   gl_FragColor=vec4(max(col,0.),1.);
 }`;
 
