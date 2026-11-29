@@ -5,7 +5,7 @@
 
 const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS = `precision highp float;
-uniform vec2 uRes,uMouse;uniform float uTime,uMode,uAmp,uSeed,uAx,uTop;uniform vec3 uC1,uC2,uC3;
+uniform vec2 uRes,uMouse;uniform float uTime,uMode,uAmp,uSeed,uAx,uTop,uW0,uGrow,uWarm;uniform vec3 uC1,uC2,uC3;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+17.;a*=.5;}return v;}
@@ -60,7 +60,7 @@ void main(){
     vec3 c=mix(uC2,uC1,smoothstep(-.9,.15,p.x+(fl-.5)*.5));c=mix(c,uC3,smoothstep(.05,.75,p.x-p.y*.35));
     float halo=exp(-max(d,0.)*3.)*.18;
     col=c*(a*(.85+.3*fl)+halo)*(.55+.55*uAmp);
-  } else { /* flare: a lens beam with rays and an anamorphic streak */
+  } else if(uMode<4.5){ /* flare: a lens beam with rays and an anamorphic streak */
     vec2 p=(uv-vec2(uAx+m.x*.03,.5+m.y*.05))*vec2(asp,1.);
     float ang=atan(p.y,p.x);float dist=length(p);
     float ray=.55+.45*n(vec2(ang*26.+uSeed,t*.35))+.25*n(vec2(ang*70.,t*.6));
@@ -69,6 +69,55 @@ void main(){
     float streak=exp(-abs(p.y)*110.)*smoothstep(1.3,0.,abs(p.x))*.5;
     vec3 c=mix(uC1,uC2,smoothstep(.0,.8,beam));c=mix(c,uC3,smoothstep(.6,1.3,beam*ray+core*.6));
     col=c*(beam*ray*1.2+core)*(.5+.6*uAmp)+uC3*streak*(.6+.4*uAmp);
+  } else if(uMode<5.5){ /* strands: fibres of light that meet in one knot and part again */
+    vec2 P=vec2((uv.x-uAx-m.x*.04)*asp,uv.y-.5-m.y*.05);
+    vec3 cc=vec3(0.);
+    for(int k=0;k<16;k++){
+      float fk=float(k);float r=h(vec2(fk,uSeed));float r2=h(vec2(fk,uSeed+3.));
+      float side=(r-.5)*2.;
+      float y=side*.5*pow(abs(P.x)*.9,1.3)+.045*sin(P.x*(2.+r2*3.)+t*(.22+r*.25)+fk)*abs(P.x);
+      float d=abs(P.y-y);float wid=.002+.005*r2+.006*abs(P.x);
+      float li=exp(-d*d/(wid*wid))+exp(-d*24.)*.1;
+      float along=.5+.5*sin(P.x*5.-t*(.8+r*.6)+fk*2.);
+      cc+=mix(uC1,uC2,smoothstep(-1.,1.,P.x+(r-.5)*.6))*li*(.45+.55*along);
+    }
+    float knot=exp(-dot(P,P)*120.)*1.4+exp(-length(P)*6.)*.22;
+    col=(cc*smoothstep(1.8,.3,abs(P.x))*.55+uC3*knot)*(.45+.65*uAmp);
+  } else if(uMode<6.5){ /* horizon: the rim of a planet, lit by a rising sun */
+    float R=1.6;
+    vec2 P=vec2((uv.x-uAx-m.x*.03)*asp,uv.y);
+    vec2 C=vec2(0.,.36-R);
+    float d=length(P-C)-R;
+    float ang=atan(P.x-C.x,P.y-C.y);
+    float sunA=.1*sin(t*.06)+m.x*.06;float da=ang-sunA;
+    float rim=exp(-abs(d)*150.)*exp(-da*da*5.)*1.3;
+    float atm=exp(-max(d,0.)*6.)*exp(-da*da*1.4)*.7*step(0.,d);
+    float inner=exp(d*6.)*step(d,0.)*exp(-da*da*2.5)*.22;
+    vec2 S=C+(R+.004)*vec2(sin(sunA),cos(sunA));float sd=length(P-S);
+    float sun=exp(-sd*sd*700.)*1.5+exp(-sd*8.)*.45;
+    float streak=exp(-abs(P.y-S.y)*130.)*exp(-abs(P.x-S.x)*1.3)*.4;
+    float tex=fbm(P*2.6+uSeed);
+    vec3 c=uC1*atm+mix(uC2,uC3,.35)*rim+uC2*inner+uC3*(sun+streak);
+    c+=uC1*.05*tex*exp(d*1.5)*step(d,0.);
+    col=c*(.45+.65*uAmp);
+  } else { /* drip: light pouring out of a line of type and spreading as it falls (the "soul" poster) */
+    float yy=(1.-uv.y-uTop)/max(1.-uTop,.05);
+    float X=(uv.x-uAx)*asp;
+    float yp=max(yy,0.);
+    float w=uW0+.8*pow(yp,1.3);
+    float s=X/w+.05*sin(yp*3.+t*.25+uSeed)*yp;
+    float a=n(vec2(s*9.+uSeed,yp*1.1-t*.2));
+    float b=n(vec2(s*23.+uSeed*2.,yp*2.-t*.38));
+    float str=pow(a,1.8)*1.1+pow(b,2.6)*.7;
+    float edge=smoothstep(1.08,.84,abs(s));
+    float grow=smoothstep(uGrow*1.3,uGrow*1.3-.35,yp);
+    float fall=exp(-yp*2.1);
+    vec3 c=mix(uC1,uC3,exp(-yp*5.));
+    c=mix(c,uC2,smoothstep(uWarm-.12,uWarm+.12,s)*(1.-exp(-yp*4.))*.9);
+    c=mix(c,uC1*1.15,smoothstep(.45,1.,abs(s))*.55);
+    float I=(str*(.65+.35*sin(yp*5.-t*1.1+s*3.))+.22)*edge*grow*fall*smoothstep(-.035,.06,yy);  /* born behind the letters, no edge */
+    col=c*I*(.4+.8*uAmp)*1.7;
+    col+=uC3*exp(-abs(yy)*22.)*edge*.22*uAmp*min(uGrow*3.,1.);
   }
   col=1.-exp(-col*1.3);
   col+=(h(gl_FragCoord.xy+fract(t*7.)*91.)-.5)*.012;   /* dither only: the page grain lies over everything */
@@ -92,7 +141,7 @@ function init() {
   gl.useProgram(prog);
   const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  ['uRes', 'uMouse', 'uTime', 'uMode', 'uAmp', 'uSeed', 'uAx', 'uTop', 'uC1', 'uC2', 'uC3'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
+  ['uRes', 'uMouse', 'uTime', 'uMode', 'uAmp', 'uSeed', 'uAx', 'uTop', 'uW0', 'uGrow', 'uWarm', 'uC1', 'uC2', 'uC3'].forEach(k => U[k] = gl.getUniformLocation(prog, k));
   addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; }, { passive: true });
   return true;
 }
@@ -101,6 +150,7 @@ export class Light {
   constructor(canvas, o = {}) {
     this.c = canvas; this.ctx = canvas.getContext('2d', { alpha: false });
     this.mode = o.mode ?? 0; this.amp = o.amp ?? 1; this.ax = o.ax ?? .5; this.top = o.top ?? .04; this.seed = o.seed ?? Math.random() * 20;
+    this.w0 = o.w0 ?? .3; this.grow = o.grow ?? 1; this.warm = o.warm ?? .4;
     this.scale = o.scale ?? .5; this.col = (o.colors || ['#2457e6', '#ff8a3c', '#ffe2b8']).map(hex);
     this.mx = .5; this.my = .5; this.vis = false; this.gate = null; this.dirty = true;
     new IntersectionObserver(e => { this.vis = e[0].isIntersecting; this.dirty = true; }, { rootMargin: '80px' }).observe(canvas);
@@ -117,6 +167,7 @@ export class Light {
     gl.viewport(0, 0, w, h);
     gl.uniform2f(U.uRes, w, h); gl.uniform2f(U.uMouse, this.mx, this.my); gl.uniform1f(U.uTime, t);
     gl.uniform1f(U.uMode, this.mode); gl.uniform1f(U.uAmp, this.amp); gl.uniform1f(U.uSeed, this.seed); gl.uniform1f(U.uAx, this.ax); gl.uniform1f(U.uTop, this.top);
+    gl.uniform1f(U.uW0, this.w0); gl.uniform1f(U.uGrow, this.grow); gl.uniform1f(U.uWarm, this.warm);
     gl.uniform3fv(U.uC1, this.col[0]); gl.uniform3fv(U.uC2, this.col[1]); gl.uniform3fv(U.uC3, this.col[2]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     this.ctx.drawImage(glc, 0, glc.height - h, w, h, 0, 0, w, h);

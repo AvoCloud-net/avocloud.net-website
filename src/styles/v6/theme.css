@@ -131,7 +131,7 @@ body .fact, body .step, body .ccol, body .ccard, body .band, body .card, body .f
   background: linear-gradient(160deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .015)); border: 1px solid rgba(255, 255, 255, .1);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
 }
-body a.card:hover { background: linear-gradient(160deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03)); border-color: rgba(255, 107, 74, .45); }
+body a.card:hover { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .22); }
 body .fact b, body .card b { text-shadow: none; }
 body .step .n, body .pscene .num { font-size: .8125rem; color: var(--v6-dim); }
 html.pin body .step, html.pin .step { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }

@@ -13,108 +13,86 @@
 
 <nav class="pdots" id="pdots" aria-hidden="true"></nav>
 <main id="top">
-  <!-- ================= HERO ================= -->
-  <section class="hero avo-px-free" id="hero">
-    <div class="metaTop" aria-hidden="true"><span>Avocloud.net
+  <!-- ================= HERO: the name, and light pouring out of it ================= -->
+  <section class="hero" id="hero">
+    <div class="h-meta" aria-hidden="true"><span>Avocloud.net
 Software</span><span>20
 24</span><span>Wels
 Austria</span></div>
-    <canvas class="avo-px-canvas" data-px="warp" data-color="#7A4534" style="opacity:.6" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <span class="pill-label" data-i="hero.eyebrow">Software · Austria</span>
-      <h1 class="wordmark">AVOCLOUD<span>.NET</span></h1>
-      <p class="claim" data-i="hero.claim">Software for communities, events and education</p>
-      <div class="btnrow" style="justify-content:center">
-        <a class="avo-btn primary" href="#projects" data-i="hero.cta1">Our products</a>
-        <a class="avo-btn" href="#contact" data-i="hero.cta2">Get in touch</a>
-      </div>
-      <div class="stats">
-        <div class="stat"><b>6</b><span data-i="stat.products">Products</span></div>
-        <div class="stat"><b>AT</b><span data-i="stat.based">Based in</span></div>
-        <div class="stat"><b>2024</b><span data-i="stat.founded">Founded</span></div>
-      </div>
+    <div class="h-mark">
+      <h1 class="wordmark" id="wm">AVOCLOUD<span>.NET</span></h1>
+    </div>
+    <div class="h-credits">
+      <div class="cr"><b data-i="hero.eyebrow">Software · Austria</b><span data-i="hero.claim">Software for communities, events and education</span></div>
+      <div class="cr"><b data-i="stat.products">Products</b><span>Baxi, Entree, EduGrade, DiscordGate, AvoLink, Craft Attack</span></div>
+      <div class="cr"><b data-i="stat.founded">Founded</b><span>2024</span></div>
+      <a class="cr cr-next" href="#projects"><b data-i="hero.cta1">Our products</b><span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
-  <!-- ================= ABOUT: intro, facts, then a scrolled chapter ================= -->
-  <section class="section" id="about" style="padding-bottom:0"><div class="wrap">
-    <div class="sec-head">
-      <h2 class="display" data-i="about.heading">Software, built in Austria.</h2>
-      <p class="lead" data-i="about.intro">Avocloud.net develops and operates software from Wels, Austria.</p>
+  <!-- ================= ABOUT ================= -->
+  <section class="ed" id="about">
+    <div class="wrap ed-grid">
+      <h2 class="ed-label"><span class="n">01</span><span data-i="nav.about">About</span></h2>
+      <p class="ed-lead" data-i="about.intro">Avocloud.net develops and operates software from Wels, Austria.</p>
     </div>
-    <div class="facts">
-      <div class="fact"><small data-i="fact.seat">Based in</small><b>Wels</b></div>
-      <div class="fact"><small data-i="fact.since">Since</small><b><span data-count="2024">2024</span></b></div>
-      <div class="fact"><small data-i="stat.products">Products</small><b><span data-count="6">6</span></b></div>
-      <div class="fact"><small data-i="fact.tracking">Tracking</small><b data-i="fact.none">None</b></div>
-    </div>
-  </div></section>
-
-  <section class="chapter" id="chapter" aria-label="How we work">
-    <div class="stage">
-      <canvas class="orb" data-px="sphere" data-color="#7A4534" aria-hidden="true"></canvas>
-      <div class="wrap inner">
-        <article class="step"><span class="n">01</span><h3 data-i="m1.h">Written in-house</h3><p data-i="m1.b">Our own code, written by one team.</p></article>
-        <article class="step"><span class="n">02</span><h3 data-i="m2.h">Run on our servers</h3><p data-i="m2.b">Our own infrastructure, no resold platform behind it.</p></article>
-        <article class="step"><span class="n">03</span><h3 data-i="m3.h">Maintained after launch</h3><p data-i="m3.b">We look after every product once it is live.</p></article>
-        <article class="step"><span class="n">04</span><h3 data-i="p.h">Private by default</h3><p data-i="p.b">Products store only what a feature needs. Our own sites run no tracking.</p></article>
-      </div>
+    <div class="wrap ed-cols">
+      <article class="pr"><span class="n">01</span><h3 data-i="m1.h">Written in-house</h3><p data-i="m1.b">Our own code, written by one team.</p></article>
+      <article class="pr"><span class="n">02</span><h3 data-i="m2.h">Run on our servers</h3><p data-i="m2.b">Our own infrastructure, no resold platform behind it.</p></article>
+      <article class="pr"><span class="n">03</span><h3 data-i="m3.h">Maintained after launch</h3><p data-i="m3.b">We look after every product once it is live.</p></article>
+      <article class="pr"><span class="n">04</span><h3 data-i="p.h">Private by default</h3><p data-i="p.b">Products store only what a feature needs. Our own sites run no tracking.</p></article>
     </div>
   </section>
-
-  <!-- ================= STATEMENT ================= -->
-  <section class="stmt"><div class="wrap"><p id="stmt" aria-label="Software that just runs. Built and maintained in Austria."></p></div></section>
-
-  <section class="marquee" id="marquee" aria-hidden="true"></section>
 
   <!-- ================= PRODUCTS ================= -->
-  <section class="section" id="projects" style="padding-bottom:0"><div class="wrap">
-    <div class="sec-head">
-      <h2 class="display" data-i="projects.heading">Our products</h2>
-      <p class="lead" data-i="projects.lede">Everything here is built and run by us.</p>
+  <section class="ed ed-tight" id="projects">
+    <div class="wrap ed-grid">
+      <h2 class="ed-label"><span class="n">02</span><span data-i="nav.products">Products</span></h2>
+      <p class="ed-lead" data-i="projects.lede">Everything here is built and run by us.</p>
     </div>
-  </div></section>
+  </section>
   <section class="pwrap" id="pwrap"><div class="pview wrap" id="pview"></div></section>
 
-  <!-- ================= COLLABORATIONS: clearly apart from our own products ================= -->
-  <section class="wrap collab-wrap" id="collab">
-    <div class="divider"><span data-i="collab.divider">Beyond our own products</span></div>
-    <div class="band">
-      <canvas class="orn" data-px="wave" data-color="#4aa3b8" aria-hidden="true"></canvas>
-      <h2 data-i="collab.heading">Our collaborations</h2>
-      <p data-i="collab.lede">Work with people and projects outside our own product line.</p>
-      <div class="cgrid">
-        <div class="ccol"><span class="pill-label" data-i="more.collab">Collaboration</span><h3>CEE</h3><p data-i="cee.desc">Twitch streamer we work with.</p><div class="btnrow"><a class="avo-btn" href="/link/cee/twitch.html">Twitch ↗</a><a class="avo-btn" href="/link/cee/yt.html">YouTube ↗</a><a class="avo-btn" href="/link/cee/discord.html">Discord ↗</a></div></div>
-        <div class="ccol"><span class="pill-label" data-i="more.client">Client project</span><h3>Helenenbühne</h3><p data-i="helene.desc">Website and ticketing for the parish theater group in Sattledt.</p><div class="btnrow"><a class="avo-btn" href="https://helenenbuehne.at" data-i="more.site">Website ↗</a></div></div>
-      </div>
+  <!-- ================= COLLABORATIONS ================= -->
+  <section class="ed" id="collab">
+    <div class="wrap ed-grid">
+      <h2 class="ed-label"><span class="n">03</span><span data-i="nav.collab">Collaborations</span></h2>
+      <p class="ed-lead" data-i="collab.lede">Work with people and projects outside our own product line.</p>
+    </div>
+    <div class="wrap ed-rows">
+      <article class="row">
+        <span class="row-k" data-i="more.collab">Collaboration</span>
+        <h3>CEE</h3>
+        <p data-i="cee.desc">Twitch streamer we work with.</p>
+        <div class="row-l"><a href="/link/cee/twitch.html">Twitch ↗</a><a href="/link/cee/yt.html">YouTube ↗</a><a href="/link/cee/discord.html">Discord ↗</a></div>
+      </article>
+      <article class="row">
+        <span class="row-k" data-i="more.client">Client project</span>
+        <h3>Helenenbühne</h3>
+        <p data-i="helene.desc">Website and ticketing for the parish theater group in Sattledt.</p>
+        <div class="row-l"><a href="https://helenenbuehne.at" data-i="more.site">Website ↗</a></div>
+      </article>
     </div>
   </section>
 
   <!-- ================= SUPPORT ================= -->
-  <section class="wrap section" id="support" style="padding-bottom:0"><div class="support">
+  <section class="ed ed-tight" id="support"><div class="wrap"><div class="support">
     <h2 data-i="support.heading">Buy us a coffee</h2>
     <p data-i="support.body">Everything we run costs server time.</p>
     <a class="avo-btn" href="https://ko-fi.com/avocloudnet" data-i="support.cta">Support us on Ko-fi ↗</a>
-  </div></section>
+  </div></div></section>
 
-  <!-- ================= CONTACT ================= -->
-  <section class="section" id="contact"><div class="wrap">
-    <div class="sec-head"><h2 class="display" data-i="contact.heading">Get in touch</h2></div>
-    <div class="contact">
-      <a class="ccard" href="/mail/"><small data-i="contact.mail.text">Questions, offers, support</small><b>fabian.murauer@avocloud.net</b></a>
-      <a class="ccard" href="/discord/"><small data-i="contact.discord.text">Community and quick answers</small><b>avocloud.net/discord ↗</b></a>
-      <a class="ccard" href="/impressum/"><small data-i="contact.legal.text">Legal information</small><b data-i="contact.imprint">Imprint</b></a>
+  <!-- ================= CLOSING: what we do, light falling from it, and how to reach us ================= -->
+  <section class="closing" id="contact">
+    <div class="wrap cl-grid">
+      <h2 class="ed-label"><span class="n">04</span><span data-i="nav.contact">Contact</span></h2>
+      <p class="cl-lines" id="cl-lines"><span data-i="f1">We write the code.</span><span data-i="f2">We run the servers.</span><span data-i="f3">We keep it running.</span></p>
     </div>
-  </div></section>
-
-  <!-- ================= FINALE: three sentences, then the name ================= -->
-  <section class="finale" id="finale">
-    <div class="fstage">
-      <canvas class="fbg" data-px="wave" data-color="#5C3226" aria-hidden="true"></canvas>
-      <div class="wrap" style="position:relative;height:100%;width:100%">
-        <div class="lines"><span data-i="f1">We write the code.</span><span data-i="f2">We run the servers.</span><span data-i="f3">We keep it running.</span></div>
-        <div class="name"><b>AVOCLOUD<span>.NET</span></b><small data-i="f.sub">Software from Wels, Austria · since 2024</small></div>
-      </div>
+    <div class="wrap cl-credits">
+      <a class="cr" href="/mail/"><b data-i="contact.mail.text">Questions, offers, support</b><span>fabian.murauer@avocloud.net</span></a>
+      <a class="cr" href="/discord/"><b data-i="contact.discord.text">Community and quick answers</b><span>avocloud.net/discord</span></a>
+      <a class="cr" href="/impressum/"><b data-i="contact.legal.text">Legal information</b><span data-i="contact.imprint">Imprint</span></a>
+      <div class="cr"><b>Avocloud.net</b><span data-i="f.sub">Software from Wels, Austria · since 2024</span></div>
     </div>
   </section>
 </main>
@@ -128,4 +106,3 @@ Austria</span></div>
   <a class="avo-tab" href="#support"><svg viewBox="0 0 24 24"><path d="M10 2v2M14 2v2M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"/><path d="M17 12h1a3 3 0 0 1 0 6h-1"/></svg><span data-i="nav.support">Support</span></a>
   <button class="avo-tab" data-lang-toggle style="background:none;border:0;font-family:inherit"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span class="langlabel">DE</span></button>
 </nav>
-
