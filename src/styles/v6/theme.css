@@ -1,0 +1,174 @@
+/* =====================================================================================================
+   v6 · "light trails". Loaded after the v5 stylesheets and overrides them (selectors are prefixed
+   with `body` to win specificity). Vocabulary taken from the reference posters:
+   black stage · film grain + dust · blue→orange light trails · reeded chrome glass · glowing type ·
+   tiny technical metadata in the corners. The WebGL pixel canvases are replaced by CSS light.
+   ===================================================================================================== */
+:root {
+  --v6-bg: #020309;
+  --v6-ink: #f4f1ea;
+  --v6-dim: rgba(244, 241, 234, .62);
+  --v6-faint: rgba(244, 241, 234, .38);
+  --v6-line: rgba(255, 255, 255, .09);
+  --v6-blue: #2457e6;
+  --v6-cyan: #29d3e6;
+  --v6-violet: #8a3dff;
+  --v6-orange: #ff8c3a;
+  --v6-red: #ff3d1f;
+  --avo-canvas: var(--v6-bg);
+  --avo-surface: #05060d;
+  --avo-surface-raised: #0b0d18;
+  --avo-line: var(--v6-line);
+  --avo-line-strong: rgba(255, 255, 255, .16);
+  --avo-text: var(--v6-ink);
+  --avo-text-muted: var(--v6-dim);
+  --avo-text-3: var(--v6-faint);
+  --avo-primary: var(--v6-orange);
+}
+
+body { background: var(--v6-bg); color: var(--v6-ink); }
+html { background: var(--v6-bg); }
+canvas[data-px] { display: none !important; }   /* replaced by CSS light below */
+
+/* ---------- film grain + dust over everything ---------- */
+body::after {
+  content: ""; position: fixed; inset: -50%; z-index: 9990; pointer-events: none; opacity: .26; mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -.78'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: v6grain .9s steps(6) infinite;
+}
+@keyframes v6grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); } 60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); } }
+body::before {   /* dust / stars */
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .7;
+  background:
+    radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 78% 9%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 33% 61%, #cfe0ff 50%, transparent 51%), radial-gradient(1px 1px at 91% 47%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 55% 33%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 6% 82%, #ffd9b3 50%, transparent 51%),
+    radial-gradient(1px 1px at 66% 88%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 44% 6%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 24% 40%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 85% 72%, #cfe0ff 50%, transparent 51%);
+}
+main, footer, .dnav, .mtop { position: relative; z-index: 1; }
+.dnav { position: fixed; }
+
+/* ---------- typography: tight, heavy, a little glow ---------- */
+body .display, body .band h2, body .support h2, body .contact h2, body .step h3, body .pscene h3, body .hcard h1, body .finale .lines, body .stmt p {
+  letter-spacing: -.045em; font-weight: 800; color: var(--v6-ink); text-shadow: 0 0 42px rgba(150, 190, 255, .28);
+}
+body .lead, body .claim, body .step p, body .pscene p, body .band > p, body .support p { color: var(--v6-dim); }
+body .pill-label { border-color: rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .03); color: var(--v6-dim); letter-spacing: .02em; text-transform: uppercase; font-size: .6875rem; height: 1.75rem; backdrop-filter: blur(6px); }
+body .pill-label.live i { background: var(--v6-orange); box-shadow: 0 0 10px var(--v6-orange); }
+body .stmt .w.hl { background: linear-gradient(90deg, var(--v6-cyan), var(--v6-orange)); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+
+/* ---------- nav: dark glass ---------- */
+body .dnav { background: rgba(6, 8, 16, .55); border-color: rgba(255, 255, 255, .12); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+body .avo-tabbar { background: rgba(6, 8, 16, .7); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-color: rgba(255, 255, 255, .1); }
+body .brand i { color: var(--v6-orange); }
+
+/* ---------- reusable light: trails (curtain of vertical streaks) ---------- */
+.pbg, .hbg, .hero, .band, .cta { --c: #2457e6; --h: #ff8c3a; }
+.pbg::before, .hbg::before, .hero::before, .cta::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none; left: -12%; right: -12%; bottom: -6%; height: 108%;
+  background:
+    repeating-linear-gradient(90deg,
+      transparent 0 .6%, color-mix(in srgb, var(--c) 95%, transparent) 1.4% 2.6%, color-mix(in srgb, var(--c) 40%, transparent) 3.4% 3.8%,
+      color-mix(in srgb, var(--h) 85%, transparent) 4.6% 5.4%, transparent 6.4% 7%,
+      color-mix(in srgb, var(--c) 60%, var(--v6-cyan)) 7.8% 8.6%, transparent 9.8% 10.6%),
+    linear-gradient(90deg, transparent 25%, color-mix(in srgb, var(--h) 40%, transparent) 50%, transparent 75%);
+  filter: blur(13px) saturate(1.4);
+  -webkit-mask-image: radial-gradient(ellipse 44% 100% at 50% 100%, #000 34%, transparent 72%), linear-gradient(to top, #000 32%, transparent 92%);
+  mask-image: radial-gradient(ellipse 44% 100% at 50% 100%, #000 34%, transparent 72%), linear-gradient(to top, #000 32%, transparent 92%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  animation: v6drift 14s ease-in-out infinite alternate;
+}
+.pbg::after, .hbg::after, .hero::after, .cta::after {   /* the warm hot-spot in the middle of the fan + a vignette */
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 22% 38% at 50% 78%, color-mix(in srgb, var(--h) 62%, transparent), transparent 70%),
+    radial-gradient(ellipse 80% 70% at 50% 50%, transparent 40%, rgba(2, 3, 9, .85) 100%);
+  mix-blend-mode: screen;
+}
+@keyframes v6drift { from { transform: translateX(-2.5%) scaleY(.96); } to { transform: translateX(2.5%) scaleY(1.04); } }
+@media (prefers-reduced-motion: reduce) { .pbg::before, .hbg::before, .hero::before, .cta::before, body::after { animation: none; } }
+
+/* ---------- hero (home) ---------- */
+body .hero { --c: #5a3dff; overflow: hidden; isolation: isolate; }
+body .hero .wrap { position: relative; z-index: 2; }
+body .hero::after { z-index: 1; }
+body .wordmark { text-transform: lowercase; font-weight: 800; letter-spacing: -.05em; color: #fff; font-size: clamp(2rem, 8.4vw, 9rem); white-space: nowrap;
+  text-shadow: 0 0 .25em rgba(255, 255, 255, .55), 0 .12em .2em color-mix(in srgb, var(--v6-orange) 70%, transparent), 0 .35em .5em rgba(90, 120, 255, .5); }
+body .wordmark span { color: #fff; }
+body .claim { font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; max-width: none; }
+body .stats { grid-template-columns: repeat(3, auto); justify-content: space-between; width: 100%; max-width: none; margin-top: clamp(2.5rem, 9vh, 6rem); gap: 1.5rem; }
+body .stat { background: none; border: 0; padding: 0; text-align: left; }
+body .stat b { font: 800 .75rem/1.3 var(--avo-font-body); letter-spacing: .01em; color: #fff; }
+body .stat span { font-size: .75rem; color: var(--v6-dim); }
+.metaTop { position: absolute; z-index: 3; top: clamp(1rem, 3vw, 2rem); left: var(--avo-container-pad); right: var(--avo-container-pad); display: flex; justify-content: space-between; font: 800 .75rem/1.2 var(--avo-font-body); letter-spacing: .01em; text-transform: uppercase; color: #fff; pointer-events: none; }
+.metaTop span:nth-child(2) { text-align: center; } .metaTop span:last-child { text-align: right; }
+@media (min-width: 901px) { .metaTop { display: none; } body .hero .metaTop { display: flex; top: 6.25rem; } }
+@media (max-width: 900px) { .metaTop { top: 4.25rem; } }
+
+/* ---------- surfaces: glass instead of grey cards ---------- */
+body .fact, body .step, body .ccol, body .ccard, body .support, body .band, body .card, body .fct, body .tstep, body .tw, body .stat.card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .015)); border: 1px solid rgba(255, 255, 255, .1);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+body .ccard:hover, body a.card:hover { background: linear-gradient(160deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03)); border-color: rgba(255, 140, 58, .4); }
+body .fact b, body .card b { text-shadow: none; }
+body .band { overflow: hidden; --c: #8a3dff; }
+body .band .orn { display: none; }
+body .band::before { content: ""; position: absolute; z-index: -1; inset: auto -10% -45% -10%; height: 90%; background: radial-gradient(ellipse 50% 60% at 50% 100%, color-mix(in srgb, var(--c) 55%, transparent), transparent 70%); filter: blur(20px); }
+
+/* ---------- chapter (about): a slow light fan behind the steps ---------- */
+body .chapter .stage { position: relative; }
+body .chapter .stage::before { content: ""; position: absolute; z-index: -1; pointer-events: none; right: -8%; bottom: -12%; width: min(90vw, 62rem); height: 92%;
+  background: repeating-linear-gradient(90deg, transparent 0 1%, rgba(36, 87, 230, .75) 2% 3.4%, transparent 5% 6.2%, rgba(255, 140, 58, .5) 7.4% 8.4%, transparent 10% 11.5%);
+  filter: blur(12px) saturate(1.3); -webkit-mask-image: radial-gradient(ellipse 50% 100% at 50% 100%, #000 30%, transparent 72%); mask-image: radial-gradient(ellipse 50% 100% at 50% 100%, #000 30%, transparent 72%); opacity: .7; }
+body .step .n, body .pscene .num { font: 800 .75rem var(--avo-font-body); letter-spacing: .08em; color: var(--v6-dim); }
+html.pin body .step, html.pin .step { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* ---------- product scenes: full-bleed black panels, each with its own trail colour ---------- */
+body .pscene { background: #02030a; border-color: rgba(255, 255, 255, .08); }
+html.pin .pview::before { background: #02030a; border-color: rgba(255, 255, 255, .08); }
+body .pbg { overflow: hidden; }
+body .pbg::after { z-index: 1; background:
+    radial-gradient(ellipse 22% 38% at 50% 78%, color-mix(in srgb, var(--h) 62%, transparent), transparent 70%),
+    radial-gradient(ellipse 80% 70% at 50% 50%, transparent 40%, rgba(2, 3, 9, .85) 100%); }
+html.pin body .pbg::after, html.pin .pbg::after { background:
+    radial-gradient(ellipse 22% 38% at 62% 78%, color-mix(in srgb, var(--h) 62%, transparent), transparent 70%),
+    radial-gradient(ellipse 80% 70% at 60% 50%, transparent 40%, rgba(2, 3, 9, .8) 100%); }
+html.pin .pbg::before { left: 8%; right: -22%; }       /* on desktop the fan sits on the right, text on the left */
+body .pscene h3, body .hcard h1 { text-shadow: 0 0 .3em rgba(255, 255, 255, .35), 0 .14em .25em color-mix(in srgb, var(--c, #2457e6) 80%, transparent); }
+body .chips .pill-label, body .pill-label.live { background: rgba(2, 3, 9, .55); }
+
+/* ---------- product page hero ---------- */
+body .hcard { background: #02030a; border-color: rgba(255, 255, 255, .08); }
+body .hbg::after { z-index: 1; }
+@media (min-width: 901px) { .hbg::before { left: 10%; right: -20%; } }
+body .hcard p.d { color: var(--v6-dim); }
+body .hcard .crumb .pill-label { background: rgba(2, 3, 9, .55); }
+body .cta { position: relative; overflow: hidden; isolation: isolate; background: #02030a; border-color: rgba(255, 255, 255, .1); }
+body .cta > * { position: relative; z-index: 2; }
+
+/* ---------- statement: a lens beam from the left (aurora poster) ---------- */
+body .stmt { position: relative; isolation: isolate; overflow: hidden; }
+body .stmt::before { content: ""; position: absolute; z-index: -1; left: -8%; top: 10%; width: 85%; height: 80%; pointer-events: none; opacity: .75; filter: blur(26px);
+  background: radial-gradient(ellipse 90% 90% at 0% 50%, rgba(255, 150, 50, .85), rgba(190, 40, 20, .45) 38%, transparent 72%);
+  clip-path: polygon(0 48%, 100% 0, 100% 100%, 0 52%); }
+
+/* ---------- finale: reeded chrome glass (vitrium poster) ---------- */
+body .finale .fstage { background: #000; }
+body .finale .fstage::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .85;
+  background:
+    repeating-linear-gradient(90deg, #000 0 .45%, rgba(0, 0, 0, .55) .8%, transparent 1.4% 2.6%, rgba(0, 0, 0, .5) 3.4%),
+    linear-gradient(90deg, #000 0%, #000 22%, #0b3a9a 36%, var(--v6-cyan) 50%, #fff 58%, var(--v6-orange) 64%, #0b3a9a 76%, #000 92%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
+  filter: saturate(1.25) blur(.4px); }
+body .finale .fstage::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(2, 3, 9, .55), transparent 80%); }
+body .finale .name b { text-transform: lowercase; letter-spacing: -.05em; color: #fff; text-shadow: 0 0 .3em rgba(255, 255, 255, .5), 0 .12em .25em rgba(255, 140, 58, .6); }
+body .finale .name b span { color: #fff; }
+body .finale .lines span:nth-child(2), body .finale .lines span:nth-child(3) { color: var(--v6-ink); }
+body .foot { border-top-color: var(--v6-line); }
+
+/* ---------- misc product-page bits ---------- */
+body .pdots i.on { background: var(--v6-orange); box-shadow: 0 0 10px var(--v6-orange); }
+body .cmp th, body .cmp td { border-color: var(--v6-line); }
+body .avo-btn.primary { background: linear-gradient(135deg, #ff8c3a, #ff5a1f); color: #0a0604; border: 0; box-shadow: 0 0 32px rgba(255, 120, 40, .35); }
