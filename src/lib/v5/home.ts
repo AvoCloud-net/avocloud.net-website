@@ -19,7 +19,14 @@ export function renderHome() {
       <div class="btnrow pl">${p.links.map((l) => `<a class="avo-btn ${l[2] || ''}" href="${l[1]}">${l[0]}</a>`).join('')}</div>
     </div>
   </article>`).join('');
+  const names = P.map((p) => p.name);
+  const tags = [...new Set(P.flatMap((p) => p.chips))];
+  const mq = `<section class="marquee" id="marquee" aria-hidden="true">
+    <div class="mq-row big"><div class="mq-in">${names.map((n) => `<span>${n}</span><i>✦</i>`).join('')}</div></div>
+    <div class="mq-row sm"><div class="mq-in">${tags.map((c) => `<span>${c}</span><i>/</i>`).join('')}</div></div>
+  </section>`;
   return body
+    .replace('<section class="marquee" id="marquee" aria-hidden="true"></section>', mq)
     .replace(/<p id="stmt"[^>]*><\/p>/, `<p id="stmt" aria-label="Software that just runs. Built and maintained in Austria.">${stmt}</p>`)
     .replace('<div class="pview wrap" id="pview"></div>', `<div class="pview wrap" id="pview">${scenes}</div>`);
 }

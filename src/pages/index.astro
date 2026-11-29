@@ -3,12 +3,14 @@ import V5 from '@/layouts/V5.astro';
 import { renderHome } from '@/lib/v5/home';
 import { HOME } from '@/data/v5/home';
 import '@/styles/v5/home.css';
+import '@/styles/v6/home.css';
 
 const html = renderHome();
 ---
 
 <V5 i18n>
+  <script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro');setTimeout(function(){document.documentElement.classList.remove('intro')},2500)}</script>
   <Fragment set:html={html} />
   <script type="application/json" id="v5-home" set:html={JSON.stringify({ T: HOME.T })} />
-  <script>import '@/scripts/v5/home.js';</script>
+  <script>import '@/scripts/v6/home.js';</script>
 </V5>
